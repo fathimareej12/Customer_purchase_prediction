@@ -6,6 +6,7 @@ from components.feature_engineering import features
 from components.transform import classify_features
 from components.train_test_split import split_data
 from components.preprocessing import preprocess_data,encode_target
+from components.model_factory import get_model
 def main():
     data=load_data()
     dataset_check(data)
@@ -20,6 +21,7 @@ def main():
     print(X_train)
     print(X_test)
     print(y_train)
+    print(get_model())
 
 
 

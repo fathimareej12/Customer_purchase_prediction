@@ -8,15 +8,15 @@ def get_model():
                                                  max_iter=1000),
         'SVC':SVC(random_state=42,),
 
-        'random forest':RandomForestClassifier(random_state=42,)
+        'Random Forest':RandomForestClassifier(random_state=42,)
     }
     return models
 
 def get_main():
     models=get_model()
     print('Available models:')
-    for each_model in models:
-        print(each_model)
+    for model_name in models:
+        print(model_name)
 
 if __name__=='__main__':
     get_main()

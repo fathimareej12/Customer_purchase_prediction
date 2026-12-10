@@ -57,6 +57,6 @@ def preprocess_data(
 def encode_target(y_train,y_test):
     le=LabelEncoder()
     y_train=le.fit_transform(y_train)
-    y_test=le.fit_transform(y_test)
+    y_test=le.transform(y_test)
     return(y_train,y_test)
     print(y_test)

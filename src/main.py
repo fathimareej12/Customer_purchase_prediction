@@ -7,6 +7,12 @@ from components.transform import classify_features
 from components.train_test_split import split_data
 from components.preprocessing import preprocess_data,encode_target
 from components.model_factory import get_model
+from components.model_training import model_training_pipeline
+from components.model_tuner import tune
+from components.model_evaluation import evaluate_model
+from components.handle_imbalance import apply_smote
+
+
 def main():
     data=load_data()
     dataset_check(data)
@@ -18,10 +24,14 @@ def main():
     X_train,X_test,y_train,y_test= split_data(X,y)
     X_train,X_test,preprocessor= preprocess_data(X_train,X_test,num,cat)
     y_train,y_test=encode_target(y_train,y_test)
-    print(X_train)
-    print(X_test)
-    print(y_train)
-    print(get_model())
+    X_train_bal,y_train_bal=apply_smote(X_train, y_train)
+    leaderboard,best_model,best_model_name=model_training_pipeline(X_train,y_train,X_test,y_test)
+    print(best_model,best_model_name)
+    tune_resuts=tune(X_train, y_train)
+    print(tune_resuts)
+    model_name, _, best_params, _, model = tune(X_train_bal, y_train_bal).values()
+    results = evaluate_model(model=model, model_name=model_name, X_test=X_test, y_test=y_test)
+    print(results)
 
 
 

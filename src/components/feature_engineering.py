@@ -5,6 +5,7 @@ from components.data_ingestion import load_data
 def features(data:pd.DataFrame):
     data=data.drop(columns=['customer_id'])
 
+
     X=data.drop(columns=['purchase_label'])
     y=data['purchase_label']
 
